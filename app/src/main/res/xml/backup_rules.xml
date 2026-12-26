@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 10/11: Hintergrundbild nicht sichern -->
+<full-backup-content>
+    <exclude domain="file" path="background_image" />
+    <exclude domain="file" path="background_image.tmp" />
+    <exclude domain="file" path="background_source" />
+    <exclude domain="file" path="background_source_pending" />
+</full-backup-content>
