@@ -38,7 +38,7 @@
     <string name="section_gestures">Gestos</string>
     <string name="gestures_info">"‹  con un dedo → canción anterior\n›  con un dedo → canción siguiente\nDeslizar hacia abajo con dos dedos → Play / Pause\nMantener pulsado → estos ajustes\nDoble toque → mostrar un momento la barra de estado y de navegación\n\nConsejo: haz los gestos hacia el centro de la pantalla para no activar el gesto de volver de Android.\n\nSeguridad: al conducir, usa la app solo con el teléfono en un soporte y nunca lo cojas. Los gestos están pensados para usarse sin mirar. No leas la canción mientras conduces y respeta las normas de tu país."</string>
     <string name="section_about">Acerca de Kouseki</string>
-    <string name="about_info">El código, los textos y el logotipo los hizo una IA (Claude). La idea, las funciones y las pruebas en dispositivos reales son de personas.\n\nGratis para uso no comercial (PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">El código, los textos y el logotipo los hizo una IA (Claude). La idea, las funciones y las pruebas en dispositivos reales son de personas.\n\nSoftware libre con la licencia GPL, versión 3 o posterior. Código fuente:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">Licencias</string>
     <string name="licenses_libraries">AndroidX, Kotlin y kotlinx.coroutines</string>
     <string name="section_language">Idioma</string>

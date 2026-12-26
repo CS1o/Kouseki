@@ -38,7 +38,7 @@
     <string name="section_gestures">Gesty</string>
     <string name="gestures_info">"‹  jednym palcem → poprzedni utwór\n›  jednym palcem → następny utwór\nPrzesunięcie w dół dwoma palcami → Play / Pause\nPrzytrzymanie → te ustawienia\nPodwójne dotknięcie → na chwilę pokaż pasek stanu i nawigacji\n\nWskazówka: wykonuj gesty bliżej środka ekranu, aby nie uruchamiać gestu cofania Androida.\n\nBezpieczeństwo: podczas jazdy używaj aplikacji tylko z telefonem w uchwycie i nigdy nie bierz go do ręki. Gesty działają bez patrzenia na ekran. Nie czytaj tytułu podczas jazdy i przestrzegaj przepisów w swoim kraju."</string>
     <string name="section_about">O aplikacji Kouseki</string>
-    <string name="about_info">Kod, teksty i logo stworzyła sztuczna inteligencja (Claude). Pomysł, funkcje i testy na prawdziwych urządzeniach pochodzą od ludzi.\n\nBezpłatnie do użytku niekomercyjnego (PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">Kod, teksty i logo stworzyła sztuczna inteligencja (Claude). Pomysł, funkcje i testy na prawdziwych urządzeniach pochodzą od ludzi.\n\nWolne oprogramowanie na licencji GPL w wersji 3 lub nowszej. Kod źródłowy:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">Licencje</string>
     <string name="licenses_libraries">AndroidX, Kotlin i kotlinx.coroutines</string>
     <string name="section_language">Język</string>

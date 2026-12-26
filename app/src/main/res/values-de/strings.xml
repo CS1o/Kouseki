@@ -38,7 +38,7 @@
     <string name="section_gestures">Gesten</string>
     <string name="gestures_info">"‹  mit einem Finger zeichnen → vorheriger Titel\n›  mit einem Finger zeichnen → nächster Titel\nMit zwei Fingern nach unten wischen → Play / Pause\nLange auf den Bildschirm drücken → diese Einstellungen\nDoppelt tippen → Status- und Navigationsleiste kurz einblenden\n\nTipp: Gesten eher in der Bildschirmmitte ausführen, damit sie nicht mit der Android-Zurück-Geste am Rand kollidieren.\n\nSicherheit: Während der Fahrt nur bedienen, wenn das Handy in einer Halterung steckt (§ 23 Abs. 1a StVO) – nie in die Hand nehmen. Die Gesten sind für die Bedienung ohne Hinsehen gedacht; Titelanzeige nicht während der Fahrt mitlesen."</string>
     <string name="section_about">Über Kouseki</string>
-    <string name="about_info">Code, Texte und Logo stammen von einer KI (Claude). Idee, Funktionen und Tests auf echten Geräten kommen von Menschen.\n\nKostenlos für nicht kommerzielle Nutzung (PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">Code, Texte und Logo stammen von einer KI (Claude). Idee, Funktionen und Tests auf echten Geräten kommen von Menschen.\n\nFreie Software unter der GPL, Version 3 oder neuer. Quelltext:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">Lizenzen</string>
     <string name="licenses_libraries">AndroidX, Kotlin und kotlinx.coroutines</string>
     <string name="section_language">Sprache</string>

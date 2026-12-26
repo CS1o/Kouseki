@@ -38,7 +38,7 @@
     <string name="section_gestures">Gesti</string>
     <string name="gestures_info">"‹  con un dito → brano precedente\n›  con un dito → brano successivo\nScorri verso il basso con due dita → Play / Pause\nPressione lunga → queste impostazioni\nDoppio tocco → mostra per poco le barre di stato e di navigazione\n\nSuggerimento: fai i gesti verso il centro dello schermo per non attivare il gesto Indietro di Android.\n\nSicurezza: alla guida usa l’app solo con il telefono in un supporto e non prenderlo mai in mano. I gesti sono pensati per essere fatti senza guardare. Non leggere il brano mentre guidi e rispetta le leggi del tuo paese."</string>
     <string name="section_about">Informazioni su Kouseki</string>
-    <string name="about_info">Codice, testi e logo sono stati creati da un’IA (Claude). L’idea, le funzioni e i test su dispositivi reali sono opera di persone.\n\nGratuito per uso non commerciale (PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">Codice, testi e logo sono stati creati da un’IA (Claude). L’idea, le funzioni e i test su dispositivi reali sono opera di persone.\n\nSoftware libero con licenza GPL, versione 3 o successiva. Codice sorgente:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">Licenze</string>
     <string name="licenses_libraries">AndroidX, Kotlin e kotlinx.coroutines</string>
     <string name="section_language">Lingua</string>

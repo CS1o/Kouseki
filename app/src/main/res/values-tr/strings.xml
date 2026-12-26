@@ -38,7 +38,7 @@
     <string name="section_gestures">Hareketler</string>
     <string name="gestures_info">"‹  tek parmakla → önceki şarkı\n›  tek parmakla → sonraki şarkı\nİki parmakla aşağı kaydır → Play / Pause\nUzun bas → bu ayarlar\nÇift dokun → durum ve gezinme çubuğunu kısa süre göster\n\nİpucu: Android’in geri hareketini tetiklememek için hareketleri ekranın ortasına yakın yap.\n\nGüvenlik: Sürüş sırasında uygulamayı yalnızca telefon tutucudayken kullan ve telefonu asla eline alma. Hareketler bakmadan yapılacak şekilde tasarlandı. Sürerken şarkı adını okuma ve bulunduğun yerin kurallarına uy."</string>
     <string name="section_about">Kouseki hakkında</string>
-    <string name="about_info">Kod, metinler ve logo bir yapay zekâ (Claude) tarafından yapıldı. Fikir, işlevler ve gerçek cihazlardaki testler insanlara ait.\n\nTicari olmayan kullanım için ücretsiz (PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">Kod, metinler ve logo bir yapay zekâ (Claude) tarafından yapıldı. Fikir, işlevler ve gerçek cihazlardaki testler insanlara ait.\n\nGPL sürüm 3 veya sonrası ile lisanslanmış özgür yazılım. Kaynak kodu:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">Lisanslar</string>
     <string name="licenses_libraries">AndroidX, Kotlin ve kotlinx.coroutines</string>
     <string name="section_language">Dil</string>

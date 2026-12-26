@@ -98,7 +98,11 @@ How the app is put together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What 
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md). You may use, change and share Kouseki for free, but not for commercial purposes. The source is available, but this is not an open source license.
+Copyright (C) 2026 CS1o
+
+Kouseki is open source under the [GNU General Public License](LICENSE), version 3 or later. You may use, change and share it. If you pass on a changed version, you have to share its source code under the same license. There is no warranty.
+
+Forks and improvements are welcome. For bigger changes, please open an issue first.
 
 The app contains AndroidX, Kotlin and kotlinx.coroutines (Apache License 2.0). The license texts are in the app under *Settings → Licenses*.
 

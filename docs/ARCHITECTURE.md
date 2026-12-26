@@ -1,6 +1,6 @@
 # How Kouseki is built
 
-Version 1.6 (versionCode 7), package `io.github.cs1o.kouseki`. One activity with Jetpack Compose, no view model, no dependency injection, no network. Code comments are in German.
+Version 1.6.1 (versionCode 8), package `io.github.cs1o.kouseki`. One activity with Jetpack Compose, no view model, no dependency injection, no network. Code comments are in German.
 
 | Area | Choice |
 |---|---|

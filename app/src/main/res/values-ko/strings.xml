@@ -38,7 +38,7 @@
     <string name="section_gestures">제스처</string>
     <string name="gestures_info">"‹  한 손가락으로 그리기 → 이전 곡\n›  한 손가락으로 그리기 → 다음 곡\n두 손가락으로 아래로 밀기 → Play / Pause\n길게 누르기 → 이 설정\n두 번 탭 → 상태 표시줄과 탐색 메뉴를 잠시 표시\n\n도움말: Android의 뒤로 가기 제스처와 겹치지 않도록 화면 가운데 쪽에서 그리세요.\n\n안전: 운전 중에는 휴대전화를 거치대에 고정한 상태에서만 사용하고 절대 손에 들지 마세요. 제스처는 화면을 보지 않고 쓰도록 만들었습니다. 운전 중에 곡 제목을 읽지 말고 해당 지역의 법규를 지키세요."</string>
     <string name="section_about">Kouseki 정보</string>
-    <string name="about_info">코드, 글, 로고는 AI(Claude)가 만들었습니다. 아이디어, 기능, 실제 기기에서의 테스트는 사람이 했습니다.\n\n비상업적 용도로는 무료입니다(PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">코드, 글, 로고는 AI(Claude)가 만들었습니다. 아이디어, 기능, 실제 기기에서의 테스트는 사람이 했습니다.\n\nGPL 버전 3 이상으로 배포되는 자유 소프트웨어입니다. 소스 코드:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">라이선스</string>
     <string name="licenses_libraries">AndroidX, Kotlin, kotlinx.coroutines</string>
     <string name="section_language">언어</string>

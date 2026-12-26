@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 (2026-12-26)
+
+- Kouseki is now open source under the GNU General Public License, version 3 or later. Before, it was the PolyForm Noncommercial License
+
 ## 1.6 (2026-12-26)
 
 - New: 14 languages with a language picker in the settings. The app follows the phone's language and uses English if it doesn't know it

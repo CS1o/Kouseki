@@ -38,7 +38,7 @@
     <string name="section_gestures">ジェスチャー</string>
     <string name="gestures_info">"‹  1本指で描く → 前の曲\n›  1本指で描く → 次の曲\n2本指で下にスワイプ → Play / Pause\n長押し → この設定\nダブルタップ → ステータスバーとナビゲーションバーを少しの間表示\n\nヒント: Androidの「戻る」操作と重ならないよう、画面の中央あたりで操作してください。\n\n安全のために: 運転中はスマホをホルダーに固定した状態でのみ使い、手に持たないでください。ジェスチャーは画面を見ずに使えるように作られています。運転中に曲名を読まず、お住まいの地域の法律を守ってください。"</string>
     <string name="section_about">Kousekiについて</string>
-    <string name="about_info">コード、文章、ロゴはAI（Claude）が作りました。アイデア、機能、実機でのテストは人によるものです。\n\n非商用利用は無料です（PolyForm Noncommercial 1.0.0）。</string>
+    <string name="about_info">コード、文章、ロゴはAI（Claude）が作りました。アイデア、機能、実機でのテストは人によるものです。\n\nGPLバージョン3以降で公開されている自由ソフトウェアです。ソースコード：\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">ライセンス</string>
     <string name="licenses_libraries">AndroidX、Kotlin、kotlinx.coroutines</string>
     <string name="section_language">言語</string>

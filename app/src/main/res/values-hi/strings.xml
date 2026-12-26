@@ -38,7 +38,7 @@
     <string name="section_gestures">जेस्चर</string>
     <string name="gestures_info">"‹  एक उँगली से → पिछला गाना\n›  एक उँगली से → अगला गाना\nदो उँगलियों से नीचे स्वाइप करें → Play / Pause\nदेर तक दबाएँ → ये सेटिंग\nदो बार टैप करें → स्टेटस और नेविगेशन बार थोड़ी देर दिखाएँ\n\nसुझाव: जेस्चर स्क्रीन के बीच के पास बनाएँ, ताकि Android का वापस जाने वाला जेस्चर न चले।\n\nसुरक्षा: गाड़ी चलाते समय ऐप तभी इस्तेमाल करें जब फ़ोन होल्डर में हो, उसे हाथ में कभी न लें। जेस्चर बिना देखे इस्तेमाल के लिए बने हैं। चलाते समय गाने का नाम न पढ़ें और अपने यहाँ के नियम मानें।"</string>
     <string name="section_about">Kouseki के बारे में</string>
-    <string name="about_info">कोड, टेक्स्ट और लोगो एक AI (Claude) ने बनाए हैं। विचार, सुविधाएँ और असली डिवाइस पर जाँच लोगों की है।\n\nग़ैर-व्यावसायिक इस्तेमाल के लिए मुफ़्त (PolyForm Noncommercial 1.0.0)।</string>
+    <string name="about_info">कोड, टेक्स्ट और लोगो एक AI (Claude) ने बनाए हैं। विचार, सुविधाएँ और असली डिवाइस पर जाँच लोगों की है।\n\nGPL लाइसेंस, संस्करण 3 या बाद के तहत मुक्त सॉफ़्टवेयर। सोर्स कोड:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">लाइसेंस</string>
     <string name="licenses_libraries">AndroidX, Kotlin और kotlinx.coroutines</string>
     <string name="section_language">भाषा</string>

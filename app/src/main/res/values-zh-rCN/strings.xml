@@ -38,7 +38,7 @@
     <string name="section_gestures">手势</string>
     <string name="gestures_info">"‹  单指绘制 → 上一首\n›  单指绘制 → 下一首\n双指向下滑动 → Play / Pause\n长按 → 打开这些设置\n双击 → 短暂显示状态栏和导航栏\n\n提示：请在屏幕中间附近操作，以免触发 Android 的返回手势。\n\n安全：驾驶时请把手机固定在支架上使用，切勿手持。这些手势无需看屏幕即可完成。行驶中不要阅读歌名，并遵守当地法律。"</string>
     <string name="section_about">关于 Kouseki</string>
-    <string name="about_info">代码、文字和标志由 AI（Claude）制作。创意、功能以及在真实设备上的测试由人完成。\n\n非商业用途免费（PolyForm Noncommercial 1.0.0）。</string>
+    <string name="about_info">代码、文字和标志由 AI（Claude）制作。创意、功能以及在真实设备上的测试由人完成。\n\n自由软件，采用 GPL 第 3 版或更高版本许可。源代码：\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">许可</string>
     <string name="licenses_libraries">AndroidX、Kotlin 和 kotlinx.coroutines</string>
     <string name="section_language">语言</string>

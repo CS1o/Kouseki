@@ -41,7 +41,7 @@
     <string name="section_gestures">Gestures</string>
     <string name="gestures_info">Draw ‹ with one finger → previous track\nDraw › with one finger → next track\nSwipe down with two fingers → play / pause\nLong press → these settings\nDouble tap → show the status and navigation bar briefly\n\nTip: Draw the gestures near the middle of the screen, so they do not trigger Android’s back gesture at the edge.\n\nSafety: While driving, only use the app with the phone in a mount and never pick it up. The gestures are made to work without looking. Do not read the track while driving, and follow the law where you are.</string>
     <string name="section_about">About Kouseki</string>
-    <string name="about_info">Code, texts and logo were made by an AI (Claude). The idea, the features and the testing on real devices come from people.\n\nFree for noncommercial use (PolyForm Noncommercial 1.0.0).</string>
+    <string name="about_info">Code, texts and logo were made by an AI (Claude). The idea, the features and the testing on real devices come from people.\n\nFree software under the GPL, version 3 or later. Source code:\ngithub.com/CS1o/Kouseki</string>
     <string name="licenses">Licenses</string>
     <string name="licenses_libraries">AndroidX, Kotlin and kotlinx.coroutines</string>
     <string name="section_language">Language</string>
