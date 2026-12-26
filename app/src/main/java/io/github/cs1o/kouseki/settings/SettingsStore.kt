@@ -1,6 +1,7 @@
 package io.github.cs1o.kouseki.settings
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
@@ -25,6 +26,12 @@ data class AppSettings(
     /** Balken mit Abspielposition und Liedlänge */
     val showProgress: Boolean = true,
     val keepScreenOn: Boolean = true,
+    /** null = Sprache des Systems */
+    val language: Language? = null,
+    /** Farbe für Schweif, Balken und Bedienelemente */
+    val accent: AccentColor = AccentColor.BLUE,
+    /** Farbe des Handys statt [accent] (ab Android 12) */
+    val dynamicColor: Boolean = false,
     /** App schließen, wenn das Handy gesperrt wird */
     val closeOnLock: Boolean = true,
     /** App schließen, wenn die Bluetooth-Audioverbindung abbricht */
@@ -35,7 +42,7 @@ data class AppSettings(
 
 class SettingsStore(private val context: Context) {
 
-    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val prefs = preferences(context)
     private val _state = MutableStateFlow(load())
     val state: StateFlow<AppSettings> = _state.asStateFlow()
 
@@ -143,6 +150,9 @@ class SettingsStore(private val context: Context) {
         showTrackInfo = prefs.getBoolean("track", true),
         showProgress = prefs.getBoolean("progress", true),
         keepScreenOn = prefs.getBoolean("screen_on", true),
+        language = languageIn(prefs),
+        accent = AccentColor.entries.firstOrNull { it.name == prefs.getString("accent", null) } ?: AccentColor.BLUE,
+        dynamicColor = prefs.getBoolean("dynamic_color", false),
         closeOnLock = prefs.getBoolean("close_on_lock", true),
         closeOnBluetoothLost = prefs.getBoolean("close_on_bt_lost", true),
         imageVersion = prefs.getLong("img_version", 0L),
@@ -157,9 +167,24 @@ class SettingsStore(private val context: Context) {
             .putBoolean("track", s.showTrackInfo)
             .putBoolean("progress", s.showProgress)
             .putBoolean("screen_on", s.keepScreenOn)
+            .putString("language", s.language?.tag)
+            .putString("accent", s.accent.name)
+            .putBoolean("dynamic_color", s.dynamicColor)
             .putBoolean("close_on_lock", s.closeOnLock)
             .putBoolean("close_on_bt_lost", s.closeOnBluetoothLost)
             .putLong("img_version", s.imageVersion)
             .apply()
+    }
+
+    companion object {
+        private fun preferences(context: Context) = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+        private fun languageIn(prefs: SharedPreferences): Language? {
+            val tag = prefs.getString("language", null)
+            return Language.entries.firstOrNull { it.tag == tag }
+        }
+
+        /** Wird schon beim Aufbau der Activity gebraucht, bevor es einen Store gibt. */
+        fun savedLanguage(context: Context): Language? = languageIn(preferences(context))
     }
 }

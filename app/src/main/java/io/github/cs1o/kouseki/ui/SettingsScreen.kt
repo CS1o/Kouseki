@@ -1,6 +1,8 @@
 package io.github.cs1o.kouseki.ui
 
 import android.widget.Toast
+import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -8,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -27,6 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
@@ -65,6 +69,7 @@ fun SettingsScreen(
     onLicenses: () -> Unit,
 ) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     val scope = rememberCoroutineScope()
     var importing by remember { mutableStateOf(false) }
     val hasMediaAccess = rememberMediaAccess()
@@ -113,6 +118,23 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
 
+        Section(stringResource(R.string.section_language))
+        LanguagePicker(settings.language) { language ->
+            store.update { it.copy(language = language) }
+            // Die Sprache wird beim Aufbau der Activity gesetzt, siehe MainActivity.attachBaseContext
+            activity?.recreate()
+        }
+
+        Section(stringResource(R.string.section_color))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            SwitchRow(stringResource(R.string.color_dynamic), settings.dynamicColor) { v ->
+                store.update { it.copy(dynamicColor = v) }
+            }
+        }
+        if (!settings.dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            ColorPicker(settings.accent) { accent -> store.update { it.copy(accent = accent) } }
+        }
+
         Section(stringResource(R.string.section_background))
         RadioRow(stringResource(R.string.background_black), settings.backgroundMode == BackgroundMode.BLACK) {
             store.update { it.copy(backgroundMode = BackgroundMode.BLACK) }
@@ -121,7 +143,7 @@ fun SettingsScreen(
             if (store.imageFile.exists()) store.update { it.copy(backgroundMode = BackgroundMode.IMAGE) }
             else launchPicker()
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), itemVerticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(onClick = { launchPicker() }, enabled = !importing) {
                 Text(if (store.imageFile.exists()) stringResource(R.string.image_change) else stringResource(R.string.image_choose))
             }
@@ -193,7 +215,7 @@ fun SettingsScreen(
 private fun Section(title: String) {
     Spacer(Modifier.height(12.dp))
     HorizontalDivider(color = Color.White.copy(alpha = 0.15f))
-    Text(title, color = Color(0xFF4FC3F7), fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
+    Text(title, color = MaterialTheme.colorScheme.primary, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(top = 8.dp))
 }
 

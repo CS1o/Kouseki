@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6 (2026-12-26)
+
+- New: 14 languages with a language picker in the settings. The app follows the phone's language and uses English if it doesn't know it
+- New: choose a color for the trail, the bar and the controls, or use the colors of your phone (Android 12 and newer)
+- New look for the trail: it now glows like the logo, thin at the start and bright at the finger
+- The symbols for previous, next and play/pause no longer sit in a dark circle, which used to tint the trail
+
 ## 1.5 (2026-12-26)
 
 **New name: SwipeDrive is now Kouseki**

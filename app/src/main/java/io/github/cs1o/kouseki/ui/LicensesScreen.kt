@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -81,7 +82,7 @@ private fun rememberParagraphs(@RawRes id: Int): List<String> {
 private fun Heading(text: String) {
     Text(
         text,
-        color = Color(0xFF4FC3F7),
+        color = MaterialTheme.colorScheme.primary,
         fontSize = 20.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(top = 12.dp),

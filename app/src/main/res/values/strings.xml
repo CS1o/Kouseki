@@ -44,4 +44,17 @@
     <string name="about_info">Code, texts and logo were made by an AI (Claude). The idea, the features and the testing on real devices come from people.\n\nFree for noncommercial use (PolyForm Noncommercial 1.0.0).</string>
     <string name="licenses">Licenses</string>
     <string name="licenses_libraries">AndroidX, Kotlin and kotlinx.coroutines</string>
+    <string name="section_language">Language</string>
+    <string name="language_system">System language</string>
+    <string name="section_color">Color</string>
+    <string name="color_dynamic">Use the colors of the phone</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_turquoise">Turquoise</string>
+    <string name="color_green">Green</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_white">White</string>
 </resources>

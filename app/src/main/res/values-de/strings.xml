@@ -41,4 +41,17 @@
     <string name="about_info">Code, Texte und Logo stammen von einer KI (Claude). Idee, Funktionen und Tests auf echten Geräten kommen von Menschen.\n\nKostenlos für nicht kommerzielle Nutzung (PolyForm Noncommercial 1.0.0).</string>
     <string name="licenses">Lizenzen</string>
     <string name="licenses_libraries">AndroidX, Kotlin und kotlinx.coroutines</string>
+    <string name="section_language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="section_color">Farbe</string>
+    <string name="color_dynamic">Farben des Handys verwenden</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_turquoise">Türkis</string>
+    <string name="color_green">Grün</string>
+    <string name="color_yellow">Gelb</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Rot</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_white">Weiß</string>
 </resources>

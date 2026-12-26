@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +23,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -33,9 +37,17 @@ import kotlinx.coroutines.delay
 
 private const val TICK_MS = 500L
 
-/** Fortschrittsbalken mit gespielter Zeit links und Liedlänge rechts. Reine Anzeige, nicht antippbar. */
+/**
+ * Fortschrittsbalken mit gespielter Zeit links und Liedlänge rechts. Reine Anzeige, nicht antippbar.
+ * Läuft auch bei Sprachen, die von rechts nach links geschrieben werden, von links nach rechts.
+ */
 @Composable
 fun PlaybackBar(progress: PlaybackProgress, modifier: Modifier = Modifier) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Bar(progress, modifier) }
+}
+
+@Composable
+private fun Bar(progress: PlaybackProgress, modifier: Modifier) {
     val lifecycleOwner = LocalLifecycleOwner.current
     var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
 
@@ -63,7 +75,7 @@ fun PlaybackBar(progress: PlaybackProgress, modifier: Modifier = Modifier) {
                 Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(position.toFloat() / progress.durationMs)
-                    .background(Color(0xFF4FC3F7)),
+                    .background(MaterialTheme.colorScheme.primary),
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

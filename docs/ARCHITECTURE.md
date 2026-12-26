@@ -1,6 +1,6 @@
 # How Kouseki is built
 
-Version 1.5 (versionCode 6), package `io.github.cs1o.kouseki`. One activity with Jetpack Compose, no view model, no dependency injection, no network. Code comments are in German.
+Version 1.6 (versionCode 7), package `io.github.cs1o.kouseki`. One activity with Jetpack Compose, no view model, no dependency injection, no network. Code comments are in German.
 
 | Area | Choice |
 |---|---|
@@ -9,7 +9,7 @@ Version 1.5 (versionCode 6), package `io.github.cs1o.kouseki`. One activity with
 | Build | Gradle 9.8.2, Android Gradle Plugin 9.5.3, Java 17 |
 | SDK | minSdk 29 (Android 10), targetSdk 36, compileSdk 37 |
 | Libraries | AndroidX only, plus Kotlin and kotlinx.coroutines |
-| Tests | JUnit 4 for gestures, playback position and Bluetooth drops |
+| Tests | JUnit 4 for gestures, trail, languages, playback position and Bluetooth drops. One walkthrough in the emulator |
 
 ## Files
 
@@ -18,6 +18,7 @@ app/src/main/java/io/github/cs1o/kouseki/
 ├── MainActivity.kt               entry point, full screen, picks the visible screen
 ├── gesture/
 │   ├── GestureRecognizer.kt      pure logic: points in, gesture out
+│   ├── TrailShape.kt             pure logic: points in, tapered ribbon out
 │   └── MediaGestureModifier.kt   touch tracking in Compose
 ├── media/
 │   ├── MediaControl.kt           sends media keys to the system
@@ -25,14 +26,27 @@ app/src/main/java/io/github/cs1o/kouseki/
 │   ├── NowPlaying.kt             data model, extrapolates the position
 │   ├── NowPlayingSource.kt       asks the player for the current track
 │   └── TrackInfoReceiver.kt      fallback: track from broadcasts
-├── settings/SettingsStore.kt     settings and background picture files
+├── settings/
+│   ├── SettingsStore.kt          settings and background picture files
+│   ├── Languages.kt              list of languages, picks the right one
+│   └── AccentColor.kt            list of colors
 ├── system/
 │   ├── AutoCloser.kt             closes on lock or Bluetooth drop
 │   └── BluetoothDropDetector.kt  pure logic: connected to disconnected
-└── ui/                           control, settings, crop and license screens
+└── ui/                           screens, LightTrail (drawing), Pickers (language, color)
 ```
 
-Texts are in `res/values` (English) and `res/values-de` (German).
+Texts are in `res/values` (English) and one `res/values-xx` folder per language.
+
+## Language and color
+
+`MainActivity.attachBaseContext` overrides only the locale. `Languages.resolve` picks the chosen language, else the first language of the system, else English. Without the override Android would fall back to the second language in the user's list. A change in the settings recreates the activity.
+
+The accent color is the `primary` color of the Material theme. It comes from `AccentColor` or, with "Use the colors of the phone", from `dynamicDarkColorScheme`.
+
+## Trail
+
+`TrailShape.smooth` spreads the touch points evenly and smooths them. `TrailShape.outline` turns them into a ribbon that grows from 10 to 100 % width and ends in a half circle around the finger. `drawLightTrail` draws this ribbon several times, wide and faint for the glow and narrow for the core, with a gradient from the accent color to white.
 
 ## From finger to song
 

@@ -22,6 +22,10 @@ Kouseki turns the whole screen into one big control. Draw `›` anywhere and the
   <img src="docs/images/gestures.png" width="820" alt="The gestures: draw a less-than sign for the previous track, a greater-than sign for the next track, swipe down with two fingers for play or pause, press and hold for the settings">
 </p>
 
+<p align="center">
+  <img src="docs/images/screenshots.png" width="820" alt="Four screenshots: a greater-than sign drawn as a trail of light for the next song, two parallel trails for play and pause, the settings with language and color, and the language list">
+</p>
+
 > **Made with AI.** The code, the texts and the logo were made by an AI (Claude by Anthropic). The idea, the features, the decisions and the testing on real devices come from people.
 
 ## Features
@@ -35,7 +39,8 @@ Kouseki turns the whole screen into one big control. Draw `›` anywhere and the
 **On the screen**
 - Current song and artist, read from the player as soon as you open the app
 - A bar at the bottom with the elapsed time and the length of the song
-- A glowing trail that follows your finger
+- A trail of light that follows your finger, thin at the start and bright at the tip, like in the logo
+- Nine colors to choose from, or the colors of your phone (Android 12 and newer)
 - OLED black or your own picture as background, with crop and dimming
 
 **Made for the car**
@@ -44,7 +49,13 @@ Kouseki turns the whole screen into one big control. Draw `›` anywhere and the
 - Keeps the screen on while the app is open
 - Settings only open with a long press, so you don't end up there by accident
 
-Title, bar, trail, the screen staying on and both ways of closing each have their own switch in the settings. The app speaks English and German and follows your phone's language.
+Title, bar, trail, the screen staying on and both ways of closing each have their own switch in the settings.
+
+**Languages**
+
+English, Deutsch, Español, Français, Italiano, Português (Brasil), Polski, Türkçe, Русский, العربية, हिन्दी, 日本語, 한국어, 简体中文
+
+The app follows your phone's language and uses English if it doesn't know it. You can also pick a language in the settings. The translations were made by the AI and have not been checked by native speakers. If something reads wrong, please open an issue.
 
 ## Privacy
 
@@ -80,6 +91,8 @@ Open the folder in Android Studio and press **Run**, or use the command line:
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest
 ```
+
+The run configuration **Walkthrough** plays through the whole app in an emulator, takes a picture of every step and language, and checks that the gestures reach the player. Debug builds have their own app ID, so they don't touch an installed Kouseki.
 
 How the app is put together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 

@@ -1,5 +1,7 @@
 package io.github.cs1o.kouseki
 
+import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -8,6 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -24,7 +27,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.cs1o.kouseki.media.MediaControl
+import io.github.cs1o.kouseki.settings.AppSettings
 import io.github.cs1o.kouseki.settings.BackgroundMode
+import io.github.cs1o.kouseki.settings.Languages
 import io.github.cs1o.kouseki.settings.SettingsStore
 import io.github.cs1o.kouseki.system.AutoCloser
 import io.github.cs1o.kouseki.ui.ControlScreen
@@ -36,6 +41,11 @@ import java.io.File
 
 class MainActivity : ComponentActivity() {
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyOverrideConfiguration(Languages.overrideFor(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -46,14 +56,16 @@ class MainActivity : ComponentActivity() {
         lifecycle.addObserver(AutoCloser(this) { store.state.value })
 
         setContent {
+            val settings by store.state.collectAsStateWithLifecycle()
             MaterialTheme(
                 colorScheme = darkColorScheme(
                     background = Color.Black,
                     surface = Color.Black,
-                    primary = Color(0xFF4FC3F7),
+                    primary = accentColor(settings),
+                    onPrimary = Color.Black,
                 ),
             ) {
-                App(store, media, onDoubleTap = ::showSystemBarsTemporarily)
+                App(settings, store, media, onDoubleTap = ::showSystemBarsTemporarily)
             }
         }
     }
@@ -88,8 +100,15 @@ class MainActivity : ComponentActivity() {
 private const val SYSTEM_BARS_VISIBLE_MS = 3500L
 
 @Composable
-private fun App(store: SettingsStore, media: MediaControl, onDoubleTap: () -> Unit) {
-    val settings by store.state.collectAsStateWithLifecycle()
+private fun accentColor(settings: AppSettings): Color =
+    if (settings.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        dynamicDarkColorScheme(LocalContext.current).primary
+    } else {
+        settings.accent.color
+    }
+
+@Composable
+private fun App(settings: AppSettings, store: SettingsStore, media: MediaControl, onDoubleTap: () -> Unit) {
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     /** Pfad des Bildes, das gerade zugeschnitten wird (null = kein Zuschneiden). */

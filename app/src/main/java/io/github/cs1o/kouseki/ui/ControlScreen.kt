@@ -10,7 +10,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,13 +20,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,11 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -92,6 +87,7 @@ fun ControlScreen(
 
     // Eine Spur pro Finger (bei Play/Pause also zwei Striche)
     var trails by remember { mutableStateOf(emptyList<List<Offset>>()) }
+    val trailColor = MaterialTheme.colorScheme.primary
     val trailAlpha = remember { Animatable(1f) }
     var fadeJob by remember { mutableStateOf<Job?>(null) }
 
@@ -156,7 +152,7 @@ fun ControlScreen(
                 onGesture = { gesture, wasAttempt ->
                     handle(gesture, wasAttempt)
                     fadeJob = scope.launch {
-                        trailAlpha.animateTo(0f, tween(350))
+                        trailAlpha.animateTo(0f, tween(450))
                         trails = emptyList()
                     }
                 },
@@ -172,15 +168,7 @@ fun ControlScreen(
         // Wischspur
         if (settings.showTrail && trails.any { it.size > 1 }) {
             Canvas(Modifier.fillMaxSize().alpha(trailAlpha.value)) {
-                val stroke = Stroke(width = 10.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-                for (trail in trails) {
-                    if (trail.size < 2) continue
-                    val path = Path().apply {
-                        moveTo(trail.first().x, trail.first().y)
-                        for (i in 1 until trail.size) lineTo(trail[i].x, trail[i].y)
-                    }
-                    drawPath(path = path, color = Color(0xFF4FC3F7).copy(alpha = 0.75f), style = stroke)
-                }
+                for (trail in trails) drawLightTrail(trail, trailColor)
             }
         }
 
@@ -252,13 +240,16 @@ fun ControlScreen(
         ) {
             lastFeedback?.let { fb ->
                 Column(
-                    Modifier
-                        .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                        .padding(36.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(fb.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(140.dp))
-                    Text(stringResource(fb.label), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        stringResource(fb.label),
+                        color = Color.White,
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        style = TextStyle(shadow = textShadow),
+                    )
                 }
             }
         }
