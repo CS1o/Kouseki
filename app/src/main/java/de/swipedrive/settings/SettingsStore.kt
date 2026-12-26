@@ -22,7 +22,13 @@ data class AppSettings(
     val showHints: Boolean = true,
     val showTrail: Boolean = true,
     val showTrackInfo: Boolean = true,
+    /** Balken mit Abspielposition und Liedlänge */
+    val showProgress: Boolean = true,
     val keepScreenOn: Boolean = true,
+    /** App schließen, wenn das Handy gesperrt wird */
+    val closeOnLock: Boolean = true,
+    /** App schließen, wenn die Bluetooth-Audioverbindung abbricht */
+    val closeOnBluetoothLost: Boolean = true,
     /** Ändert sich bei jedem neuen Bild, damit es neu geladen wird. */
     val imageVersion: Long = 0L,
 )
@@ -135,7 +141,10 @@ class SettingsStore(private val context: Context) {
         showHints = prefs.getBoolean("hints", true),
         showTrail = prefs.getBoolean("trail", true),
         showTrackInfo = prefs.getBoolean("track", true),
+        showProgress = prefs.getBoolean("progress", true),
         keepScreenOn = prefs.getBoolean("screen_on", true),
+        closeOnLock = prefs.getBoolean("close_on_lock", true),
+        closeOnBluetoothLost = prefs.getBoolean("close_on_bt_lost", true),
         imageVersion = prefs.getLong("img_version", 0L),
     )
 
@@ -146,7 +155,10 @@ class SettingsStore(private val context: Context) {
             .putBoolean("hints", s.showHints)
             .putBoolean("trail", s.showTrail)
             .putBoolean("track", s.showTrackInfo)
+            .putBoolean("progress", s.showProgress)
             .putBoolean("screen_on", s.keepScreenOn)
+            .putBoolean("close_on_lock", s.closeOnLock)
+            .putBoolean("close_on_bt_lost", s.closeOnBluetoothLost)
             .putLong("img_version", s.imageVersion)
             .apply()
     }

@@ -45,6 +45,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.swipedrive.media.MediaAccess
+import de.swipedrive.media.rememberMediaAccess
 import de.swipedrive.settings.AppSettings
 import de.swipedrive.settings.BackgroundMode
 import de.swipedrive.settings.SettingsStore
@@ -62,6 +64,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var importing by remember { mutableStateOf(false) }
+    val hasMediaAccess = rememberMediaAccess()
 
     // Nach der Auswahl wird das Bild NICHT sofort übernommen, sondern zuerst zugeschnitten.
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -139,18 +142,40 @@ fun SettingsScreen(
         SwitchRow("Gesten-Hinweise anzeigen", settings.showHints) { v -> store.update { it.copy(showHints = v) } }
         SwitchRow("Wischspur anzeigen", settings.showTrail) { v -> store.update { it.copy(showTrail = v) } }
         SwitchRow("Aktuellen Titel anzeigen", settings.showTrackInfo) { v -> store.update { it.copy(showTrackInfo = v) } }
+        SwitchRow("Balken mit Liedlänge anzeigen", settings.showProgress) { v -> store.update { it.copy(showProgress = v) } }
         SwitchRow("Bildschirm eingeschaltet lassen", settings.keepScreenOn) { v -> store.update { it.copy(keepScreenOn = v) } }
 
-        Section("Titelanzeige")
+        Section("Automatisch schließen")
+        SwitchRow("Beim Sperren des Handys", settings.closeOnLock) { v -> store.update { it.copy(closeOnLock = v) } }
+        SwitchRow("Wenn Bluetooth getrennt wird", settings.closeOnBluetoothLost) { v ->
+            store.update { it.copy(closeOnBluetoothLost = v) }
+        }
         Text(
-            "Der Titel wird ohne jede Berechtigung angezeigt: Viele Musik-Apps melden einen " +
-                "Titelwechsel per öffentlichem System-Broadcast, den SwipeDrive mithört. Es werden keine " +
-                "Benachrichtigungen gelesen.\n\n" +
-                "• Spotify: in Spotify unter Einstellungen → „Device Broadcast Status“ einschalten.\n" +
-                "• Viele lokale Player (z. B. Samsung Music, Poweramp) senden das automatisch.\n" +
-                "• Manche Apps (z. B. YouTube Music) senden nichts – dann bleibt die Anzeige leer, " +
-                "die Steuerung funktioniert trotzdem.\n\n" +
-                "Der Titel erscheint beim nächsten Titelwechsel.",
+            "Bluetooth: Gemeint ist die Musikverbindung zu Autoradio, Lautsprecher oder Kopfhörer. Die App " +
+                "schließt sich etwa 5 Sekunden nach dem Abbruch. Ohne Bluetooth lässt sie sich normal öffnen.",
+            color = Color.White.copy(alpha = 0.75f),
+        )
+
+        Section("Medienzugriff")
+        Text(
+            if (hasMediaAccess) "✓ Erlaubt – Titel und Liedlänge werden direkt beim Öffnen abgefragt."
+            else "Nicht erlaubt – der Titel erscheint erst beim nächsten Titelwechsel, der Balken gar nicht.",
+            color = if (hasMediaAccess) Color(0xFF81C784) else Color(0xFFFFB74D),
+        )
+        OutlinedButton(
+            onClick = {
+                if (!MediaAccess.openSystemSettings(context)) {
+                    Toast.makeText(context, "Systemeinstellung nicht gefunden", Toast.LENGTH_SHORT).show()
+                }
+            },
+        ) { Text(if (hasMediaAccess) "Zugriff verwalten" else "Zugriff erlauben") }
+        Text(
+            "Android nennt das „Benachrichtigungszugriff“, weil es den laufenden Titel nur darüber herausgibt. " +
+                "SwipeDrive liest keine Benachrichtigungen aus.\n\n" +
+                "Schalter ausgegraut? In den Android-Einstellungen unter Apps → SwipeDrive oben rechts auf ⋮ tippen " +
+                "und „Eingeschränkte Einstellungen zulassen“ wählen.\n\n" +
+                "Ohne Zugriff hört SwipeDrive nur mit, was Player von sich aus melden. In Spotify muss dafür " +
+                "„Device Broadcast Status“ eingeschaltet sein, YouTube Music meldet nichts.",
             color = Color.White.copy(alpha = 0.75f),
         )
 

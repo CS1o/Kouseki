@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -58,7 +59,8 @@ import androidx.compose.ui.unit.sp
 import de.swipedrive.gesture.Gesture
 import de.swipedrive.gesture.mediaGestures
 import de.swipedrive.media.MediaControl
-import de.swipedrive.media.rememberBroadcastTrack
+import de.swipedrive.media.rememberMediaAccess
+import de.swipedrive.media.rememberNowPlaying
 import de.swipedrive.settings.AppSettings
 import de.swipedrive.settings.SettingsStore
 import kotlinx.coroutines.Job
@@ -67,7 +69,7 @@ import kotlinx.coroutines.launch
 
 private data class Feedback(val icon: ImageVector, val label: String)
 
-private val textShadow = Shadow(Color.Black, Offset(0f, 2f), blurRadius = 8f)
+internal val textShadow = Shadow(Color.Black, Offset(0f, 2f), blurRadius = 8f)
 
 @Composable
 fun ControlScreen(
@@ -94,8 +96,11 @@ fun ControlScreen(
     var lastFeedback by remember { mutableStateOf<Feedback?>(null) }
     var feedbackKey by remember { mutableIntStateOf(0) }
 
-    // Titel kommt ohne Berechtigung aus öffentlichen Player-Broadcasts
-    val track = rememberBroadcastTrack(enabled = settings.showTrackInfo)
+    val hasMediaAccess = rememberMediaAccess()
+    val wantsNowPlaying = settings.showTrackInfo || settings.showProgress
+    val nowPlaying = rememberNowPlaying(enabled = wantsNowPlaying, hasAccess = hasMediaAccess)
+    val track = nowPlaying?.track.takeIf { settings.showTrackInfo }
+    val progress = nowPlaying?.progress.takeIf { settings.showProgress }
 
     LaunchedEffect(feedbackKey) {
         if (feedback != null) {
@@ -215,16 +220,23 @@ fun ControlScreen(
                 }
             }
 
-            // Gesten-Hinweis (Einstellungen sind unsichtbar und öffnen sich per langem Drücken)
-            if (settings.showHints) {
-                Text(
-                    "‹  Zurück        2 Finger ↓  Play/Pause        Weiter  ›\nDoppeltippen: Statusleiste · Lange drücken: Einstellungen",
-                    color = Color.White.copy(alpha = 0.4f),
-                    fontSize = 15.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
-                    style = TextStyle(shadow = textShadow),
-                )
+            Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // Gesten-Hinweis (Einstellungen sind unsichtbar und öffnen sich per langem Drücken)
+                if (settings.showHints) {
+                    Text(
+                        "‹  Zurück        2 Finger ↓  Play/Pause        Weiter  ›\nDoppeltippen: Statusleiste · Lange drücken: Einstellungen" +
+                            if (wantsNowPlaying && !hasMediaAccess) "\nFür Titel und Liedlänge: Medienzugriff in den Einstellungen erlauben" else "",
+                        color = Color.White.copy(alpha = 0.4f),
+                        fontSize = 15.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                        style = TextStyle(shadow = textShadow),
+                    )
+                }
+                progress?.let { PlaybackBar(it) }
             }
         }
 

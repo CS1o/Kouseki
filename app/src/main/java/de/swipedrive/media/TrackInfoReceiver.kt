@@ -7,17 +7,17 @@ import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleStartEffect
 
 data class TrackInfo(val title: String, val artist: String?)
 
 /**
- * Titelanzeige OHNE Berechtigungen.
+ * Titelanzeige OHNE Medienzugriff (Rückfallebene zu [rememberNowPlaying]).
  *
  * Viele Player verschicken bei jedem Titelwechsel einen öffentlichen System-Broadcast
  * (ursprünglich für Scrobbler wie Last.fm gedacht). Diesen hören wir mit, solange die App
@@ -61,29 +61,35 @@ object TrackBroadcasts {
         val source = (extras.get("track") as? Bundle) ?: extras
         val title = source.anyString("track", "title", "TITLE") ?: return null
         val artist = source.anyString("artist", "ARTIST")
-        return TrackInfo(title.clean(), artist?.clean())
+        return TrackInfo(title.cleanTrackText(), artist?.cleanTrackText())
     }
 
     @Suppress("DEPRECATION")
     private fun Bundle.anyString(vararg keys: String): String? =
         keys.firstNotNullOfOrNull { (get(it) as? CharSequence)?.toString()?.takeIf(String::isNotBlank) }
-
-    private fun String.clean() = trim().take(200)
 }
 
-/** Liefert den zuletzt gemeldeten Titel, solange das Composable aktiv ist. */
+/** Titel und Interpret stammen aus fremden Apps und werden deshalb gekürzt. */
+internal fun String.cleanTrackText() = trim().take(200)
+
+/**
+ * Liefert den zuletzt gemeldeten Titel, solange die App sichtbar ist.
+ *
+ * Beim Verlassen wird er verworfen: Im Hintergrund kommen Titelwechsel nicht zuverlässig an,
+ * nach der Rückkehr stünde sonst ein veralteter Titel da.
+ */
 @Composable
 fun rememberBroadcastTrack(enabled: Boolean): TrackInfo? {
     val context = LocalContext.current
     var track by remember { mutableStateOf<TrackInfo?>(null) }
 
-    DisposableEffect(context, enabled) {
-        if (!enabled) {
-            track = null
-            return@DisposableEffect onDispose { }
-        }
+    LifecycleStartEffect(context, enabled) {
+        track = null
+        if (!enabled) return@LifecycleStartEffect onStopOrDispose { }
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, intent: Intent) {
+                // Manche Player hinterlassen "klebende" Broadcasts mit einem alten Titel.
+                if (isInitialStickyBroadcast) return
                 TrackBroadcasts.parse(intent)?.let { track = it }
             }
         }
@@ -94,7 +100,7 @@ fun rememberBroadcastTrack(enabled: Boolean): TrackInfo? {
         } else {
             context.registerReceiver(receiver, TrackBroadcasts.filter())
         }
-        onDispose { context.unregisterReceiver(receiver) }
+        onStopOrDispose { context.unregisterReceiver(receiver) }
     }
     return track
 }

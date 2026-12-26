@@ -1,8 +1,8 @@
 # SwipeDrive – Aufbau der App
 
-Stand: Version 1.3 (versionCode 4), Paket `de.swipedrive`
+Stand: Version 1.4 (versionCode 5), Paket `de.swipedrive`
 
-SwipeDrive steuert die gerade laufende Musik-App per Wischgeste: vorheriger Titel, nächster Titel und Play/Pause. Die App ist fürs Auto gedacht und lässt sich ohne Hinsehen bedienen. Sie besteht aus einer einzigen Activity mit Jetpack Compose, hat keine Hintergrunddienste und fordert keine Berechtigungen an.
+SwipeDrive steuert die gerade laufende Musik-App per Wischgeste: vorheriger Titel, nächster Titel und Play/Pause. Die App ist fürs Auto gedacht und lässt sich ohne Hinsehen bedienen. Sie besteht aus einer einzigen Activity mit Jetpack Compose, fordert keine Berechtigungen an. Für Titel und Liedlänge kann der Nutzer freiwillig den Medienzugriff (Android: „Benachrichtigungszugriff“) erlauben.
 
 ## 1. Technik auf einen Blick
 
@@ -13,13 +13,13 @@ SwipeDrive steuert die gerade laufende Musik-App per Wischgeste: vorheriger Tite
 | Build | Gradle 9.8.2, Android Gradle Plugin 9.4.1, JDK 17 |
 | SDK | minSdk 29 (Android 10), targetSdk 36, compileSdk 37 |
 | Abhängigkeiten | nur AndroidX: core-ktx, activity-compose, lifecycle-runtime-compose, compose ui/foundation/material3/icons-extended |
-| Tests | JUnit 4 (Unit-Tests der Gestenerkennung) |
+| Tests | JUnit 4 (Gestenerkennung, Abspielposition, Bluetooth-Abbruch) |
 | Release | R8 (Minify + Shrink Resources), Signatur v2 + v3 |
 
 ## 2. Ordnerstruktur
 
 ```
-Android App/
+SwipeDrive/
 ├── settings.gradle.kts         Projektname, Repositories (google, mavenCentral)
 ├── build.gradle.kts            Plugin-Versionen (AGP, Compose-Compiler)
 ├── gradle.properties           JVM-Speicher, AndroidX, nonTransitiveRClass
@@ -37,11 +37,18 @@ Android App/
 │       │   │   │   └── MediaGestureModifier.kt Touch-Verfolgung in Compose
 │       │   │   ├── media/
 │       │   │   │   ├── MediaControl.kt        Medientasten an das System senden
-│       │   │   │   └── TrackInfoReceiver.kt   Titel aus Player-Broadcasts lesen
+│       │   │   │   ├── MediaAccess.kt         Medienzugriff prüfen und anfordern
+│       │   │   │   ├── NowPlaying.kt          Datenmodell, Position hochrechnen
+│       │   │   │   ├── NowPlayingSource.kt    laufenden Titel beim Player abfragen
+│       │   │   │   └── TrackInfoReceiver.kt   Rückfallebene: Titel aus Broadcasts
 │       │   │   ├── settings/
 │       │   │   │   └── SettingsStore.kt       Einstellungen + Hintergrundbild-Dateien
+│       │   │   ├── system/
+│       │   │   │   ├── AutoCloser.kt          Schließen bei Sperre / Bluetooth-Abbruch
+│       │   │   │   └── BluetoothDropDetector.kt reine Logik: verbunden → getrennt
 │       │   │   └── ui/
 │       │   │       ├── ControlScreen.kt       Hauptbildschirm (Gestenfläche)
+│       │   │       ├── PlaybackBar.kt         Balken mit Position und Liedlänge
 │       │   │       ├── SettingsScreen.kt      Einstellungen
 │       │   │       ├── CropScreen.kt          Bildausschnitt wählen
 │       │   │       └── Background.kt          Schwarz oder Bild, abgedunkelt
@@ -50,7 +57,7 @@ Android App/
 │       │       ├── mipmap-anydpi-v26/ic_launcher.xml   adaptives Icon
 │       │       ├── values/strings.xml, themes.xml      App-Name, schwarzes Theme
 │       │       └── xml/backup_rules.xml, data_extraction_rules.xml
-│       └── test/java/de/swipedrive/GestureRecognizerTest.kt
+│       └── test/java/de/swipedrive/        Unit-Tests
 └── docs/                       diese Dokumentation
 ```
 
@@ -66,14 +73,18 @@ flowchart TD
     MG[mediaGestures<br/>Modifier]
     GR[GestureRecognizer]
     MC[MediaControl]
-    TR[rememberBroadcastTrack]
+    TR[rememberNowPlaying]
+    AC[AutoCloser]
+    PB[PlaybackBar]
     ST[SettingsStore]
 
     MA --> CS & SS & CR
     MA --> ST
+    MA --> AC -.liest.-> ST
     CS --> MG --> GR
     CS --> MC
     CS --> TR
+    CS --> PB
     CS --> BG
     SS --> ST
     CR -.Rect.-> MA -.saveCrop.-> ST
@@ -85,7 +96,8 @@ flowchart TD
 | Einstieg | `MainActivity`, `App()` | Vollbild, Systemleisten, entscheidet welcher Bildschirm sichtbar ist |
 | UI | `ControlScreen`, `SettingsScreen`, `CropScreen`, `AppBackground` | Compose-Bildschirme |
 | Eingabe | `mediaGestures`, `GestureRecognizer` | Touch verfolgen, Gesten erkennen |
-| Medien | `MediaControl`, `TrackBroadcasts`, `rememberBroadcastTrack` | Player steuern, Titel anzeigen |
+| Medien | `MediaControl`, `rememberNowPlaying`, `MediaAccess`, `TrackBroadcasts` | Player steuern, Titel und Position lesen |
+| System | `AutoCloser`, `BluetoothDropDetector` | App bei Sperre oder Bluetooth-Abbruch schließen |
 | Daten | `SettingsStore`, `AppSettings`, `BackgroundMode` | Einstellungen speichern, Bild importieren und zuschneiden |
 
 Es gibt kein ViewModel und keine Dependency Injection. `SettingsStore` und `MediaControl` werden einmal in `MainActivity.onCreate` erzeugt und als Parameter weitergereicht. Den Zustand hält ein `StateFlow<AppSettings>`, den die UI mit `collectAsStateWithLifecycle()` beobachtet.
@@ -153,19 +165,40 @@ flowchart LR
 
 Alle Dateien liegen in `filesDir` und sind vom Android-Backup und der Geräteübertragung ausgeschlossen (siehe `res/xml/`).
 
-## 7. Titelanzeige
+## 7. Titel und Liedlänge
 
-`rememberBroadcastTrack` meldet einen `BroadcastReceiver` an, solange der ControlScreen sichtbar ist. Der Receiver hört auf die öffentlichen „metachanged“-Broadcasts vieler Player: AOSP, Spotify, Samsung, Xiaomi, Poweramp und andere. Benachrichtigungszugriff braucht die App dafür nicht. Spotify sendet nur, wenn dort „Device Broadcast Status“ eingeschaltet ist. YouTube Music sendet gar nichts.
+`rememberNowPlaying` wählt je nach Medienzugriff eine von zwei Quellen:
 
-## 8. Sicherheit und Datenschutz
+| | Mit Medienzugriff | Ohne |
+|---|---|---|
+| Quelle | `MediaSessionManager.getActiveSessions()` | öffentliche „metachanged“-Broadcasts |
+| Titel beim Öffnen | sofort, wird aktiv abgefragt | erst beim nächsten Titelwechsel |
+| Balken mit Liedlänge | ja, wenn der Player die Länge meldet | nein |
+| Spotify | ohne Zusatzeinstellung | nur mit „Device Broadcast Status“ |
+| YouTube Music | ja | nein |
+
+Gesammelt wird nur, solange die App sichtbar ist. Bei jeder Rückkehr wird neu abgefragt, damit nie ein alter Titel stehen bleibt. Laufen mehrere Player, zählt der spielende, sonst der zuletzt aktive.
+
+Player melden die Position nur bei Änderungen. Dazwischen rechnet `PlaybackProgress.positionAt()` sie hoch, `PlaybackBar` zeichnet alle 500 ms neu.
+
+## 8. Automatisch schließen
+
+`AutoCloser` hängt am Lebenszyklus der Activity und ruft `finishAndRemoveTask()` auf. Die Musik läuft weiter.
+
+- **Sperren:** `ACTION_SCREEN_OFF`. Meldungen, die verspätet bei wieder eingeschaltetem Bildschirm ankommen, werden ignoriert.
+- **Bluetooth:** `AudioDeviceCallback` beobachtet die Audio-Ausgänge (A2DP, BLE). Das braucht keine Berechtigung. Es zählt nur der Wechsel von verbunden zu getrennt, mit 5 s Karenz (1,5 s im Hintergrund).
+- **Grenze:** Liegt die App länger im Hintergrund, kann Android sie einfrieren. Dann kommen beide Meldungen nicht an, und sie bleibt in der Übersicht stehen, ohne etwas zu tun.
+
+## 9. Sicherheit und Datenschutz
 
 - **Keine Berechtigungen:** Das Manifest enthält kein `uses-permission`.
+- **Medienzugriff (freiwillig):** `MediaAccessService` ist leer und wertet keine Benachrichtigungen aus. Ab Android 12 sind im Manifest alle Benachrichtigungsarten abgewählt.
 - **Musiksteuerung:** Sie läuft über `AudioManager.dispatchMediaKeyEvent`, wie eine Bluetooth-Fernbedienung.
 - **Bildimport:** Das Bild wird dekodiert und als JPEG neu gespeichert. Dadurch fallen GPS und andere EXIF-Daten weg.
-- **Fremde Texte:** Titel aus Broadcasts werden auf 200 Zeichen gekürzt und nur angezeigt.
+- **Fremde Texte:** Titel aus fremden Apps werden auf 200 Zeichen gekürzt und nur angezeigt.
 - **Signaturschlüssel:** Er liegt außerhalb des Projekts in `~/.android-keys/` oder kommt aus Umgebungsvariablen.
 
-## 9. Bauen
+## 10. Bauen
 
 ```powershell
 .\gradlew.bat assembleDebug        # Debug-APK

@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.swipedrive.media.MediaControl
 import de.swipedrive.settings.BackgroundMode
 import de.swipedrive.settings.SettingsStore
+import de.swipedrive.system.AutoCloser
 import de.swipedrive.ui.ControlScreen
 import de.swipedrive.ui.CropScreen
 import de.swipedrive.ui.SettingsScreen
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
         val store = SettingsStore(applicationContext)
         val media = MediaControl(applicationContext)
+        lifecycle.addObserver(AutoCloser(this) { store.state.value })
 
         setContent {
             MaterialTheme(
