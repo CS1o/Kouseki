@@ -12,3 +12,14 @@
 # Signaturschluessel - NICHT veroeffentlichen
 *.jks
 keystore.properties
+*.keystore
+*.p12
+privatekey*
+/key/
+/keys/
+
+# Fertige APKs gehoeren in die Releases, nicht in den Quelltext
+/app/release/
+/app/debug/
+*.apk
+.kotlin/

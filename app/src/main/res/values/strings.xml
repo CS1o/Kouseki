@@ -1,4 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SwipeDrive</string>
+    <string name="app_name" translatable="false">Kouseki</string>
+    <string name="play" translatable="false">Play</string>
+    <string name="pause" translatable="false">Pause</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="hint_gestures">"‹  Previous        2 fingers ↓  Play/Pause        Next  ›\nDouble tap: status bar · Long press: settings"</string>
+    <string name="hint_media_access">For track and song length: allow media access in the settings</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="apply">Apply</string>
+    <string name="crop_hint">Drag to move · two fingers to zoom</string>
+    <string name="error_image_load">Could not load the image</string>
+    <string name="error_image_save">Could not save the image</string>
+    <string name="error_no_system_page">System setting not found</string>
+    <string name="settings">Settings</string>
+    <string name="section_background">Background</string>
+    <string name="background_black">OLED black</string>
+    <string name="background_image">Own image</string>
+    <string name="image_choose">Choose image</string>
+    <string name="image_change">Choose another image</string>
+    <string name="image_crop">Adjust crop</string>
+    <string name="image_dim">Dim image: %1$d %%</string>
+    <string name="section_display">Display</string>
+    <string name="show_hints">Show gesture hints</string>
+    <string name="show_trail">Show swipe trail</string>
+    <string name="show_track">Show current track</string>
+    <string name="show_progress">Show bar with song length</string>
+    <string name="keep_screen_on">Keep screen on</string>
+    <string name="section_close">Close automatically</string>
+    <string name="close_on_lock">When the phone is locked</string>
+    <string name="close_on_bluetooth">When Bluetooth disconnects</string>
+    <string name="close_info">Bluetooth means the music connection to your car, speaker or headphones. The app closes about 5 seconds after it drops. Without Bluetooth you can open the app as usual.</string>
+    <string name="section_access">Media access</string>
+    <string name="access_granted">✓ Allowed. Track and song length are read as soon as you open the app.</string>
+    <string name="access_missing">Not allowed. The track only shows up after the next track change, the bar not at all.</string>
+    <string name="access_manage">Manage access</string>
+    <string name="access_allow">Allow access</string>
+    <string name="access_info">Android calls this “notification access” because it only shares the current track that way. Kouseki does not read your notifications.\n\nSwitch greyed out? Open the Android settings, go to Apps → Kouseki, tap ⋮ at the top right and choose “Allow restricted settings”.\n\nWithout access, Kouseki only hears what players announce by themselves. Spotify needs “Device Broadcast Status” turned on for that, YouTube Music announces nothing.</string>
+    <string name="section_gestures">Gestures</string>
+    <string name="gestures_info">Draw ‹ with one finger → previous track\nDraw › with one finger → next track\nSwipe down with two fingers → play / pause\nLong press → these settings\nDouble tap → show the status and navigation bar briefly\n\nTip: Draw the gestures near the middle of the screen, so they do not trigger Android’s back gesture at the edge.\n\nSafety: While driving, only use the app with the phone in a mount and never pick it up. The gestures are made to work without looking. Do not read the track while driving, and follow the law where you are.</string>
+    <string name="section_about">About Kouseki</string>
+    <string name="about_info">Code, texts and logo were made by an AI (Claude). The idea, the features and the testing on real devices come from people.\n\nFree for noncommercial use (PolyForm Noncommercial 1.0.0).</string>
+    <string name="licenses">Licenses</string>
+    <string name="licenses_libraries">AndroidX, Kotlin and kotlinx.coroutines</string>
 </resources>

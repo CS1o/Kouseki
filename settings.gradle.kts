@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "SwipeDrive"
+rootProject.name = "Kouseki"
 include(":app")

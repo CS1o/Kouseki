@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="previous">Zurück</string>
+    <string name="next">Weiter</string>
+    <string name="hint_gestures">"‹  Zurück        2 Finger ↓  Play/Pause        Weiter  ›\nDoppeltippen: Statusleiste · Lange drücken: Einstellungen"</string>
+    <string name="hint_media_access">Für Titel und Liedlänge: Medienzugriff in den Einstellungen erlauben</string>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="apply">Übernehmen</string>
+    <string name="crop_hint">Ziehen zum Verschieben · zwei Finger zum Zoomen</string>
+    <string name="error_image_load">Bild konnte nicht geladen werden</string>
+    <string name="error_image_save">Bild konnte nicht gespeichert werden</string>
+    <string name="error_no_system_page">Systemeinstellung nicht gefunden</string>
+    <string name="settings">Einstellungen</string>
+    <string name="section_background">Hintergrund</string>
+    <string name="background_black">OLED-Schwarz</string>
+    <string name="background_image">Eigenes Bild</string>
+    <string name="image_choose">Bild auswählen</string>
+    <string name="image_change">Anderes Bild wählen</string>
+    <string name="image_crop">Ausschnitt anpassen</string>
+    <string name="image_dim">Bild abdunkeln: %1$d %%</string>
+    <string name="section_display">Anzeige</string>
+    <string name="show_hints">Gesten-Hinweise anzeigen</string>
+    <string name="show_trail">Wischspur anzeigen</string>
+    <string name="show_track">Aktuellen Titel anzeigen</string>
+    <string name="show_progress">Balken mit Liedlänge anzeigen</string>
+    <string name="keep_screen_on">Bildschirm eingeschaltet lassen</string>
+    <string name="section_close">Automatisch schließen</string>
+    <string name="close_on_lock">Beim Sperren des Handys</string>
+    <string name="close_on_bluetooth">Wenn Bluetooth getrennt wird</string>
+    <string name="close_info">Bluetooth: Gemeint ist die Musikverbindung zu Autoradio, Lautsprecher oder Kopfhörer. Die App schließt sich etwa 5 Sekunden nach dem Abbruch. Ohne Bluetooth lässt sie sich normal öffnen.</string>
+    <string name="section_access">Medienzugriff</string>
+    <string name="access_granted">✓ Erlaubt – Titel und Liedlänge werden direkt beim Öffnen abgefragt.</string>
+    <string name="access_missing">Nicht erlaubt – der Titel erscheint erst beim nächsten Titelwechsel, der Balken gar nicht.</string>
+    <string name="access_manage">Zugriff verwalten</string>
+    <string name="access_allow">Zugriff erlauben</string>
+    <string name="access_info">Android nennt das „Benachrichtigungszugriff“, weil es den laufenden Titel nur darüber herausgibt. Kouseki liest keine Benachrichtigungen aus.\n\nSchalter ausgegraut? In den Android-Einstellungen unter Apps → Kouseki oben rechts auf ⋮ tippen und „Eingeschränkte Einstellungen zulassen“ wählen.\n\nOhne Zugriff hört Kouseki nur mit, was Player von sich aus melden. In Spotify muss dafür „Device Broadcast Status“ eingeschaltet sein, YouTube Music meldet nichts.</string>
+    <string name="section_gestures">Gesten</string>
+    <string name="gestures_info">"‹  mit einem Finger zeichnen → vorheriger Titel\n›  mit einem Finger zeichnen → nächster Titel\nMit zwei Fingern nach unten wischen → Play / Pause\nLange auf den Bildschirm drücken → diese Einstellungen\nDoppelt tippen → Status- und Navigationsleiste kurz einblenden\n\nTipp: Gesten eher in der Bildschirmmitte ausführen, damit sie nicht mit der Android-Zurück-Geste am Rand kollidieren.\n\nSicherheit: Während der Fahrt nur bedienen, wenn das Handy in einer Halterung steckt (§ 23 Abs. 1a StVO) – nie in die Hand nehmen. Die Gesten sind für die Bedienung ohne Hinsehen gedacht; Titelanzeige nicht während der Fahrt mitlesen."</string>
+    <string name="section_about">Über Kouseki</string>
+    <string name="about_info">Code, Texte und Logo stammen von einer KI (Claude). Idee, Funktionen und Tests auf echten Geräten kommen von Menschen.\n\nKostenlos für nicht kommerzielle Nutzung (PolyForm Noncommercial 1.0.0).</string>
+    <string name="licenses">Lizenzen</string>
+    <string name="licenses_libraries">AndroidX, Kotlin und kotlinx.coroutines</string>
+</resources>

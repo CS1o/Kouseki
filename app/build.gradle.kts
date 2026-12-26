@@ -7,35 +7,35 @@ plugins {
 
 /*
  * Signatur-Daten liegen bewusst AUSSERHALB des Projekts:
- *   1. Umgebungsvariablen SWIPEDRIVE_STORE_FILE / _STORE_PW / _KEY_ALIAS / _KEY_PW, sonst
- *   2. ~/.android-keys/swipedrive.properties
+ *   1. Umgebungsvariablen KOUSEKI_STORE_FILE / _STORE_PW / _KEY_ALIAS / _KEY_PW, sonst
+ *   2. ~/.android-keys/kouseki.properties
  */
 val keystoreProps = Properties().apply {
-    val f = File(System.getProperty("user.home"), ".android-keys/swipedrive.properties")
+    val f = File(System.getProperty("user.home"), ".android-keys/kouseki.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 fun signingValue(env: String, key: String): String? = System.getenv(env) ?: keystoreProps.getProperty(key)
 
 android {
-    namespace = "de.swipedrive"
+    namespace = "io.github.cs1o.kouseki"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "de.swipedrive"
+        applicationId = "io.github.cs1o.kouseki"
         minSdk = 29
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     signingConfigs {
-        val storePath = signingValue("SWIPEDRIVE_STORE_FILE", "storeFile")
+        val storePath = signingValue("KOUSEKI_STORE_FILE", "storeFile")
         if (storePath != null) {
             create("release") {
                 storeFile = file(storePath)
-                storePassword = signingValue("SWIPEDRIVE_STORE_PW", "storePassword")
-                keyAlias = signingValue("SWIPEDRIVE_KEY_ALIAS", "keyAlias")
-                keyPassword = signingValue("SWIPEDRIVE_KEY_PW", "keyPassword")
+                storePassword = signingValue("KOUSEKI_STORE_PW", "storePassword")
+                keyAlias = signingValue("KOUSEKI_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("KOUSEKI_KEY_PW", "keyPassword")
                 enableV2Signing = true
                 enableV3Signing = true
             }
