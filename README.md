@@ -8,6 +8,10 @@
 
 <p align="center">Skip a song with one swipe, without looking at your phone.</p>
 
+<p align="center">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.cs1o.kouseki%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FCS1o%2FKouseki%22%2C%22author%22%3A%22CS1o%22%2C%22name%22%3A%22Kouseki%22%7D"><img src="docs/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
+</p>
+
 ---
 
 ## Purpose of this APP:
@@ -71,7 +75,7 @@ You need Android 10 or newer.
 2. Start Kouseki, press and hold the screen to open the settings, and tap **Allow access** under *Media access*
 3. Is the switch greyed out? Open the Android settings, go to **Apps → Kouseki → ⋮** and choose **Allow restricted settings**. Android does this for apps installed outside a store
 
-To get updates automatically, add `https://github.com/CS1o/Kouseki` to [Obtainium](https://github.com/ImranR98/Obtainium).
+To get updates automatically, use [Obtainium](https://github.com/ImranR98/Obtainium): open this page on your phone and tap the Obtainium button at the top, or add `https://github.com/CS1o/Kouseki` in Obtainium yourself.
 
 ## Please drive safely
 
