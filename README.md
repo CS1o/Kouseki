@@ -10,7 +10,7 @@
 
 ---
 
-## Why this app exists
+## Purpose of this APP:
 
 You are driving and just want to skip a song. In a normal music app that means looking down, finding a small button and hitting it. Those are seconds in which nobody is watching the road.
 
