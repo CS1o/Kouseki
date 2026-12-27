@@ -18,6 +18,8 @@ Newer cars solve this with buttons on the steering wheel. Many cars can't do tha
 
 Kouseki turns the whole screen into one big control. Draw `›` anywhere and the next song plays. You feel a short vibration, so you know it worked, and your eyes stay on the road.
 
+> **Made with AI.** The code, the texts and the logo were made by an AI (Claude by Anthropic). The idea, the features, the decisions and the testing on real devices come from people.
+
 <p align="center">
   <img src="docs/images/gestures.png" width="820" alt="The gestures: draw a less-than sign for the previous track, a greater-than sign for the next track, swipe down with two fingers for play or pause, press and hold for the settings">
 </p>
@@ -25,8 +27,6 @@ Kouseki turns the whole screen into one big control. Draw `›` anywhere and the
 <p align="center">
   <img src="docs/images/screenshots.png" width="820" alt="Four screenshots: a greater-than sign drawn as a trail of light for the next song, two parallel trails for play and pause, the settings with language and color, and the language list">
 </p>
-
-> **Made with AI.** The code, the texts and the logo were made by an AI (Claude by Anthropic). The idea, the features, the decisions and the testing on real devices come from people.
 
 ## Features
 
