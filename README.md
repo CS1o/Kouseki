@@ -9,6 +9,8 @@
 <p align="center">Skip a song with one swipe, without looking at your phone.</p>
 
 <p align="center">
+  <a href="https://github.com/CS1o/Kouseki/releases/latest"><img src="docs/images/badge_github.png" height="48" alt="Get it on GitHub"></a>
+  &nbsp;
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.cs1o.kouseki%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FCS1o%2FKouseki%22%2C%22author%22%3A%22CS1o%22%2C%22name%22%3A%22Kouseki%22%7D"><img src="docs/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
 </p>
 
